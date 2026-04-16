@@ -1,0 +1,27 @@
+{
+  "overview": "Premium hospital website for Apple Maitreya Hospital in Surat — a 24/7 multi super-speciality hospital with dark botanical luxury design, smart booking system, Stripe payments, online consultations with auto-generated meeting links, admin panel, and full automation pipeline.",
+  "features": [
+    "Dark botanical luxury UI with glassmorphism, parallax, and premium animations",
+    "Smart appointment booking with real-time slot management and conflict prevention",
+    "Stripe payment integration for online consultations",
+    "Auto-generated meeting links after payment for telemedicine",
+    "User dashboard with booking history and Join Call button",
+    "Admin panel with live bookings, payment tracking, and doctor schedule management",
+    "11 pages including Home, About, Services, Doctors, Gallery, Reviews, and Contact",
+    "Google Maps embed with hospital location in Surat",
+    "Elegantly placed real hospital photos across all relevant pages",
+    "Instagram follow integration for @applehospital5 and @applemaitreyahospital"
+  ],
+  "category": "healthcare",
+  "tags": [
+    "hospital",
+    "healthcare",
+    "booking",
+    "telemedicine",
+    "dark-theme",
+    "premium",
+    "stripe",
+    "admin-panel"
+  ],
+  "last_updated": "2026-04-13T17:11:48.097Z"
+}

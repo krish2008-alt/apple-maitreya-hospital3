@@ -1,0 +1,134 @@
+type TimeSlot = 
+ record {
+   hour: nat;
+   minute: nat;
+ };
+type Time = int;
+type Review = 
+ record {
+   id: nat;
+   patientPrincipal: principal;
+   rating: nat;
+   "text": text;
+   timestamp: Time;
+ };
+type PaymentStatus = 
+ variant {
+   failed;
+   pending;
+   success;
+ };
+type PaymentPublic = 
+ record {
+   amount: nat;
+   bookingId: nat;
+   id: nat;
+   status: PaymentStatus;
+   timestamp: Time;
+ };
+type DoctorPublic = 
+ record {
+   availableSlots: vec TimeSlot;
+   id: nat;
+   isActive: bool;
+   name: text;
+   specialty: text;
+ };
+type CreateReviewInput = 
+ record {
+   rating: nat;
+   "text": text;
+ };
+type CreatePaymentInput = 
+ record {
+   amount: nat;
+   bookingId: nat;
+ };
+type CreateBookingInput = 
+ record {
+   date: text;
+   doctorId: nat;
+   timeSlot: TimeSlot;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   pending;
+ };
+type BookingPublic = 
+ record {
+   createdAt: Time;
+   date: text;
+   doctorId: nat;
+   id: nat;
+   meetingLink: opt text;
+   patientPrincipal: principal;
+   status: BookingStatus;
+   timeSlot: TimeSlot;
+ };
+service : {
+  adminAddAdmin: (newAdmin: principal) -> (variant {
+                                             err: text;
+                                             ok;
+                                           });
+  adminGetDoctorBookings: (doctorId: nat) ->
+   (variant {
+      err: text;
+      ok: vec BookingPublic;
+    }) query;
+  adminListAllBookings: () ->
+   (variant {
+      err: text;
+      ok: vec BookingPublic;
+    }) query;
+  adminListAllPayments: () ->
+   (variant {
+      err: text;
+      ok: vec PaymentPublic;
+    }) query;
+  adminOverrideBookingStatus: (bookingId: nat, status: BookingStatus) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminSetDoctorActive: (doctorId: nat, isActive: bool) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  cancelBooking: (bookingId: nat) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  confirmPayment: (paymentId: nat) ->
+   (variant {
+      err: text;
+      ok: BookingPublic;
+    });
+  createBooking: (input: CreateBookingInput) ->
+   (variant {
+      err: text;
+      ok: BookingPublic;
+    });
+  failPayment: (paymentId: nat) -> (variant {
+                                      err: text;
+                                      ok;
+                                    });
+  getAvailableSlots: (doctorId: nat, date: text) -> (vec TimeSlot) query;
+  getDoctor: (doctorId: nat) -> (opt DoctorPublic) query;
+  getMyBookings: () -> (vec BookingPublic) query;
+  isAdmin: ("principal": principal) -> (bool) query;
+  listDoctors: () -> (vec DoctorPublic) query;
+  listReviews: () -> (vec Review) query;
+  recordPayment: (input: CreatePaymentInput) ->
+   (variant {
+      err: text;
+      ok: PaymentPublic;
+    });
+  submitReview: (input: CreateReviewInput) ->
+   (variant {
+      err: text;
+      ok: Review;
+    });
+}
